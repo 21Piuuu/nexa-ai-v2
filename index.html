@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef0f8">
+<title>Nexa AI — Ultra Premium V1</title>
+<style>
+:root{
+ --bg:#eef0f8;--surface:rgba(255,255,255,.72);--surface2:rgba(255,255,255,.9);
+ --ink:#20243a;--muted:#78809a;--line:rgba(111,119,157,.16);
+ --purple:#7567e9;--purple2:#a49afa;--cyan:#8adbe5;--shadow:0 18px 55px rgba(61,66,112,.11);
+ --glass:blur(22px) saturate(145%);
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+body{background:radial-gradient(ellipse at 12% 5%,#dce3ff 0,transparent 35%),radial-gradient(ellipse at 88% 16%,#e5dcff 0,transparent 32%),linear-gradient(135deg,#f7f8fd,#edf0f8 55%,#f5f3ff);min-height:100dvh}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100dvh;max-width:1700px;margin:auto;padding:14px;gap:14px}
+.sidebar{width:270px;flex:0 0 270px;background:var(--surface);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border:1px solid #ffffffb8;border-radius:25px;padding:18px 14px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow);min-height:calc(100dvh - 28px)}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 7px 10px;font-weight:850;font-size:19px;letter-spacing:-.6px}.brandmark{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#7567e9,#a99fff 62%,#a4e8e7);box-shadow:0 8px 20px #8274e955;font-size:20px}
+.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:1.7px;font-weight:800;margin-top:-2px}
+.newchat{border:0;border-radius:15px;padding:13px;color:white;font-weight:750;background:linear-gradient(110deg,#7668e9,#9a8df2);box-shadow:0 9px 20px #8879eb44}
+.navlabel{font-size:10px;color:var(--muted);letter-spacing:1.5px;font-weight:850;padding:0 9px}
+.nav{display:grid;gap:5px}.nav button,.sidebtn{border:0;background:transparent;color:#626b86;text-align:left;padding:10px 11px;border-radius:12px;display:flex;align-items:center;gap:11px;font-size:13px;font-weight:650}.nav button:hover,.nav button.active,.sidebtn:hover{background:#fff9;color:var(--purple)}.nav .ico{width:20px;text-align:center;font-size:16px}
+.history{display:grid;gap:4px;max-height:25vh;overflow:auto}.history button{border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:10px;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history button.active,.history button:hover{background:#fff9;color:var(--ink)}
+.sidebarbottom{margin-top:auto;display:grid;gap:5px}.profile{display:flex;align-items:center;gap:10px;padding:12px 8px 3px;border-top:1px solid var(--line);font-size:12px}.profilepic{width:32px;height:32px;border-radius:50%;background:linear-gradient(140deg,#bcb4ff,#9be1e5);display:grid;place-items:center;color:#fff;font-weight:800}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:calc(100dvh - 28px);border:1px solid #ffffffb5;border-radius:25px;background:rgba(255,255,255,.35);backdrop-filter:blur(12px);overflow:hidden;box-shadow:var(--shadow)}
+.topbar{height:70px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line);background:#ffffff70;backdrop-filter:var(--glass)}
+.top-left{display:flex;align-items:center;gap:12px}.top-title{font-weight:800;font-size:14px}.online{font-size:10px;color:#279b78;background:#e5f8f0;border-radius:30px;padding:5px 9px;font-weight:750}.topright{display:flex;gap:8px}.iconbtn{border:1px solid #ffffffc9;background:#ffffffa8;color:#68708c;border-radius:12px;width:38px;height:38px;display:grid;place-items:center}.iconbtn:hover{color:var(--purple);transform:translateY(-1px)}
+.mobilemenu{display:none}
+.workspace{flex:1;overflow:auto;padding:28px 22px 22px}.content{max-width:900px;margin:0 auto}
+.welcome{text-align:center;padding:5vh 12px 22px}.orb{height:76px;width:76px;margin:0 auto 18px;border-radius:26px;display:grid;place-items:center;color:#fff;font-size:32px;background:linear-gradient(145deg,#7668eb,#a99cf8 58%,#a1e5e7);box-shadow:0 15px 35px #8d80ed55, inset 0 1px 3px #ffffffa6;position:relative}.orb:after{content:"";position:absolute;inset:-7px;border:1px solid #ffffff9c;border-radius:31px}
+.welcome h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.8px;margin:0 0 9px}.gradient{background:linear-gradient(100deg,#7063e6,#9b83e9,#52b9c5);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome p{color:var(--muted);max-width:510px;margin:0 auto;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:19px auto 25px}.chip{border:1px solid #fff;background:#ffffff8c;padding:7px 11px;border-radius:30px;font-size:11px;color:#68718e}
+.toolsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 auto;max-width:790px}.toolcard{border:1px solid #ffffffd9;background:linear-gradient(145deg,#ffffffc9,#ffffff7d);backdrop-filter:blur(14px);border-radius:18px;padding:16px;text-align:left;box-shadow:0 7px 24px #6670990a;transition:.18s;min-height:112px;color:var(--ink)}.toolcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px #66709918;border-color:#c8c0ff}.toolicon{width:34px;height:34px;border-radius:12px;background:#eeeaff;color:#7668e9;display:grid;place-items:center;font-size:17px;margin-bottom:10px}.toolcard b{font-size:13px;display:block}.toolcard small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.messages{max-width:790px;margin:0 auto;padding:8px 0 22px}.message{display:flex;gap:11px;margin:20px 0;align-items:flex-start}.message.user{flex-direction:row-reverse}.avatar{width:34px;height:34px;border-radius:13px;flex:0 0 34px;display:grid;place-items:center;font-size:13px;font-weight:850}.avatar.ai{color:#7668e9;background:#eeeaff}.avatar.user{color:#53617b;background:#e6edf9}.msgbody{max-width:min(100%,720px)}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;background:#ffffffc9;border:1px solid #ffffffd9;border-radius:5px 16px 16px 16px;padding:13px 15px;font-size:14px;line-height:1.65;box-shadow:0 5px 20px #5c64800b}.message.user .bubble{background:linear-gradient(130deg,#eeeaff,#f4f0ff);border-color:#e4ddff;border-radius:16px 5px 16px 16px}.msgtools{display:flex;gap:5px;margin-top:6px}.tiny{border:0;background:transparent;color:var(--muted);font-size:11px;padding:4px 7px;border-radius:7px}.tiny:hover{background:#fff;color:var(--purple)}.typing{font-size:12px;color:var(--muted);padding:12px 45px}
+.composerarea{padding:8px 18px max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#f4f4fb99 28%)}.composer{max-width:820px;margin:auto;border:1px solid #ffffff;background:#ffffffd9;backdrop-filter:var(--glass);border-radius:21px;padding:10px 11px 9px;box-shadow:0 12px 35px #5f65951c}.attachrow{display:flex;gap:7px;align-items:center;padding:0 5px 5px}.attachbtn{border:0;background:#f1f0fc;color:#7468d8;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700}.filelabel{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.composer textarea{display:block;width:100%;border:0;outline:0;background:transparent;color:var(--ink);resize:none;min-height:45px;max-height:150px;padding:8px 8px 10px;font-size:14px}.composerbottom{display:flex;justify-content:space-between;align-items:center}.hint{font-size:10px;color:#9299ac;padding-left:8px}.send{border:0;width:39px;height:39px;border-radius:13px;color:white;background:linear-gradient(140deg,#7668e9,#a092f5);font-size:20px;box-shadow:0 6px 15px #8273e944}.send:disabled{opacity:.4}.disclaimer{text-align:center;font-size:10px;color:#9299ac;padding-top:8px}
+.toast{position:fixed;z-index:10;bottom:90px;left:50%;transform:translateX(-50%);background:#282b40;color:#fff;border-radius:11px;padding:10px 14px;font-size:12px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+.modalback{position:fixed;inset:0;background:#22243d66;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{width:min(100%,460px);padding:22px;border-radius:22px;background:#fdfdff;box-shadow:0 20px 70px #25234440}.modal h2{margin:0 0 7px;font-size:20px}.modal p{font-size:12px;line-height:1.6;color:#737b92}.modal label{display:block;font-size:12px;font-weight:800;margin:13px 0 6px}.modal input{width:100%;border:1px solid #e3e5ef;border-radius:11px;padding:11px;background:#f8f9fc;outline:0}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.primary,.secondary{border:0;border-radius:11px;padding:10px 14px;font-weight:750}.primary{background:#7668e9;color:white}.secondary{background:#f0f1f7;color:#59617b}.preview{max-width:230px;max-height:170px;display:block;border-radius:12px;margin:8px 0;object-fit:contain}
+body.dark{--bg:#111522;--ink:#edf0fa;--muted:#a3abc0;--line:#ffffff19;--surface:rgba(28,33,52,.78);--surface2:#242a40;--shadow:0 18px 55px #0004;background:radial-gradient(ellipse at 12% 5%,#292c56 0,transparent 36%),radial-gradient(ellipse at 88% 16%,#382a59 0,transparent 33%),#111522}
+body.dark .main{background:#1c2030a8;border-color:#ffffff20}body.dark .topbar{background:#1c2030b8}body.dark .toolcard,body.dark .bubble{background:#242a3dcc;border-color:#ffffff16;color:var(--ink)}body.dark .composer{background:#242a3de8;border-color:#ffffff20}body.dark .composer textarea{color:var(--ink)}body.dark .chip,body.dark .iconbtn{background:#242a3dcc;border-color:#ffffff18;color:#c1c7dc}body.dark .message.user .bubble{background:#393254;border-color:#514775}body.dark .modal{background:#20263a;color:#edf0fa}body.dark .modal input{background:#171c2c;color:#fff;border-color:#ffffff22}body.dark .modal p{color:#a3abc0}
+@media(max-width:850px){.app{padding:0;gap:0}.sidebar{position:fixed;z-index:15;top:8px;bottom:8px;left:8px;min-height:0;height:auto;transform:translateX(-115%);transition:.22s;width:270px;box-shadow:0 18px 50px #24274b30}.sidebar.open{transform:translateX(0)}.main{min-height:100dvh;border:0;border-radius:0}.mobilemenu{display:grid}.topbar{height:62px;padding:0 14px}.workspace{padding:18px 13px}.welcome{padding-top:5vh}.toolsgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.toolcard{padding:13px;min-height:105px}.composerarea{padding-left:10px;padding-right:10px}.hint{font-size:9px}}
+@media(max-width:370px){.toolsgrid{grid-template-columns:1fr}.welcome h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark">✦</div><div>Nexa AI<small>ULTRA PREMIUM V1</small></div></div>
+  <button class="newchat" id="newChat">＋ &nbsp; Percakapan baru</button>
+  <div class="navlabel">RUANG KERJA</div>
+  <nav class="nav">
+   <button class="active" data-mode="chat"><span class="ico">✧</span> AI Assistant</button>
+   <button data-mode="image"><span class="ico">▧</span> AI Image Studio</button>
+   <button data-mode="photo"><span class="ico">◉</span> Analisis Foto</button>
+   <button data-mode="tutorial"><span class="ico">▤</span> Tutorial & Panduan</button>
+   <button data-mode="coding"><span class="ico">⌘</span> Coding Assistant</button>
+   <button data-mode="writing"><span class="ico">✎</span> Writing Studio</button>
+   <button data-mode="study"><span class="ico">▣</span> Study Assistant</button>
+   <button data-mode="translate"><span class="ico">文</span> Penerjemah</button>
+  </nav>
+  <div class="navlabel">RIWAYAT CHAT</div><div class="history" id="history"></div>
+  <div class="sidebarbottom">
+   <button class="sidebtn" id="themeBtn">◐ &nbsp; Ganti tampilan</button>
+   <button class="sidebtn" id="settingsBtn">⚙ &nbsp; Pengaturan koneksi AI</button>
+   <button class="sidebtn" id="exportBtn">⇩ &nbsp; Ekspor percakapan</button>
+   <button class="sidebtn" id="clearBtn">⌫ &nbsp; Hapus semua riwayat</button>
+   <div class="profile"><div class="profilepic">N</div><div><b>Nexa AI</b><div style="color:var(--muted)">Personal workspace</div></div></div>
+  </div>
+ </aside>
+ <main class="main">
+  <header class="topbar">
+   <div class="top-left"><button class="iconbtn mobilemenu" id="menuBtn">☰</button><div class="top-title" id="modeTitle">AI Assistant</div><span class="online">● READY</span></div>
+   <div class="topright"><button class="iconbtn" id="topTheme" title="Ganti tema">◐</button><button class="iconbtn" id="newTop" title="Chat baru">＋</button></div>
+  </header>
+  <section class="workspace" id="workspace"><div class="content" id="content"></div></section>
+  <footer class="composerarea">
+   <div class="composer">
+    <div class="attachrow"><button class="attachbtn" id="attachBtn">＋ Lampirkan foto</button><input type="file" id="fileInput" accept="image/*" hidden><span class="filelabel" id="fileName">Foto opsional untuk analisis</span></div>
+    <img id="imagePreview" class="preview" hidden alt="Pratinjau gambar">
+    <textarea id="prompt" rows="1" placeholder="Tanyakan apa saja kepada Nexa AI..."></textarea>
+    <div class="composerbottom"><span class="hint">Enter untuk kirim · Shift + Enter untuk baris baru</span><button class="send" id="sendBtn" disabled aria-label="Kirim">↑</button></div>
+   </div>
+   <div class="disclaimer">Nexa AI dapat keliru. Periksa informasi penting dan gunakan AI secara bijak.</div>
+  </footer>
+ </main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modalback" id="settingsModal"><div class="modal">
+ <h2>Hubungkan Nexa AI</h2>
+ <p>Website ini sudah memiliki antarmuka dan mode demo. Agar jawaban berasal dari model AI sungguhan, hubungkan ke backend milikmu. Jangan masukkan API key rahasia langsung ke HTML/JavaScript publik.</p>
+ <label for="chatEndpoint">Endpoint chat / vision backend</label><input id="chatEndpoint" placeholder="https://server-kamu.com/api/chat">
+ <label for="imageEndpoint">Endpoint image generation (opsional)</label><input id="imageEndpoint" placeholder="https://server-kamu.com/api/image">
+ <p>Chat backend: POST JSON { "message": "...", "history": [...], "mode": "...", "image": "data URL atau null" } lalu balas JSON { "reply": "..." }. Image backend: POST JSON { "prompt": "..." } lalu balas JSON { "imageUrl": "https://..." }.</p>
+ <div class="modalactions"><button class="secondary" id="closeSettings">Batal</button><button class="primary" id="saveSettings">Simpan koneksi</button></div>
+</div></div>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id), KEY='nexa_ultra_v1_chats';
+ const modes={chat:{title:'AI Assistant',placeholder:'Tanyakan apa saja kepada Nexa AI...',intro:'Tanyakan apa saja. Saya siap membantu menyusun ide, memahami topik, dan mencari langkah berikutnya.'},image:{title:'AI Image Studio',placeholder:'Jelaskan gambar yang ingin kamu buat...',intro:'Jelaskan gambar yang kamu bayangkan. Jika endpoint image sudah terhubung, Nexa AI akan meminta backend membuat gambarnya.'},photo:{title:'Analisis Foto',placeholder:'Apa yang ingin kamu ketahui dari foto ini?',intro:'Lampirkan foto, lalu tanyakan hal yang ingin dianalisis. Analisis gambar sungguhan membutuhkan backend AI vision.'},tutorial:{title:'Tutorial & Panduan',placeholder:'Apa yang ingin kamu pelajari langkah demi langkah?',intro:'Sebutkan tujuanmu. Saya akan membantu menyusun panduan bertahap, alat yang dibutuhkan, dan cara memeriksa hasilnya.'},coding:{title:'Coding Assistant',placeholder:'Jelaskan kode atau website yang ingin kamu buat...',intro:'Bantuan HTML, CSS, JavaScript, debugging, dan penjelasan kode.'},writing:{title:'Writing Studio',placeholder:'Tulisan apa yang ingin kamu buat?',intro:'Buat pesan, surat, caption, pidato, deskripsi, dan berbagai jenis tulisan.'},study:{title:'Study Assistant',placeholder:'Materi apa yang ingin kamu pahami?',intro:'Belajar dengan penjelasan sederhana, contoh, rangkuman, dan latihan.'},translate:{title:'Penerjemah',placeholder:'Masukkan teks dan bahasa tujuan...',intro:'Masukkan teks, lalu tulis bahasa tujuan. Backend AI dapat menangani konteks dan gaya bahasa.'}};
+ let chats=read(),activeId=null,mode='chat',busy=false,selectedImage=null;
+ const hosted = location.protocol === 'http:' || location.protocol === 'https:';
+ let chatEndpoint=localStorage.getItem('nexa_chat_endpoint')||(hosted?location.origin+'/api/chat':''),imageEndpoint=localStorage.getItem('nexa_image_endpoint')||(hosted?location.origin+'/api/image':'');
+ $('chatEndpoint').value=chatEndpoint;$('imageEndpoint').value=imageEndpoint;
+ if(localStorage.getItem('nexa_ultra_dark')==='1')document.body.classList.add('dark');
+ function read(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
+ function save(){localStorage.setItem(KEY,JSON.stringify(chats))}
+ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+ function current(){return chats.find(c=>c.id===activeId)}
+ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+ function scrollBottom(){$('workspace').scrollTop=$('workspace').scrollHeight}
+ function updateSend(){$('sendBtn').disabled=busy||(!$('prompt').value.trim()&&!selectedImage)}
+ function makeChat(){let c={id:uid(),title:'Percakapan baru',mode,messages:[],updated:Date.now()};chats.unshift(c);activeId=c.id;save();render();$('sidebar').classList.remove('open')}
+ function renderHistory(){$('history').innerHTML=chats.slice(0,30).map(c=>`<button class="${c.id===activeId?'active':''}" data-id="${c.id}">${esc(c.title)}</button>`).join('');$('history').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{activeId=b.dataset.id;mode=current()?.mode||'chat';syncMode();render();$('sidebar').classList.remove('open')})}
+ function syncMode(){$('modeTitle').textContent=modes[mode].title;$('prompt').placeholder=modes[mode].placeholder;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode))}
+ function welcome(){return `<div class="welcome"><div class="orb">✦</div><h1>Halo, selamat datang di <span class="gradient">Nexa AI</span></h1><p>${esc(modes[mode].intro)}</p><div class="chips"><span class="chip">✦ Smart assistant</span><span class="chip">◈ Creative tools</span><span class="chip">⌘ Productivity</span></div></div>
+ <div class="toolsgrid">
+ <button class="toolcard" data-prompt="Bantu saya menyelesaikan masalah ini: "><span class="toolicon">✧</span><b>Cari solusi</b><small>Susun langkah penyelesaian</small></button>
+ <button class="toolcard" data-mode="image"><span class="toolicon">▧</span><b>Buat gambar</b><small>Ubah ide menjadi visual</small></button>
+ <button class="toolcard" data-mode="photo"><span class="toolicon">◉</span><b>Analisis foto</b><small>Tanyakan tentang gambar</small></button>
+ <button class="toolcard" data-mode="tutorial"><span class="toolicon">▤</span><b>Belajar tutorial</b><small>Panduan tahap demi tahap</small></button>
+ <button class="toolcard" data-mode="coding"><span class="toolicon">⌘</span><b>Buat kode</b><small>Website dan pemrograman</small></button>
+ <button class="toolcard" data-mode="writing"><span class="toolicon">✎</span><b>Buat tulisan</b><small>Pesan, ide, dan dokumen</small></button>
+ </div>`}
+ function render(){
+  renderHistory();let c=current();
+  if(!c||!c.messages.length){$('content').innerHTML=welcome();$('content').querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$('content').querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('prompt').value=b.dataset.prompt;updateSend();$('prompt').focus()});return}
+  $('content').innerHTML=`<div class="messages">${c.messages.map((m,i)=>`<div class="message ${m.role==='user'?'user':''}"><div class="avatar ${m.role==='user'?'user':'ai'}">${m.role==='user'?'K':'✦'}</div><div class="msgbody"><div class="bubble">${esc(m.content)}${m.image?`<br><small>📎 Foto dilampirkan</small>`:''}</div>${m.role==='assistant'?`<div class="msgtools"><button class="tiny" data-copy="${i}">▢ Salin</button></div>`:''}</div></div>`).join('')}</div>`;
+  $('content').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{let t=c.messages[+b.dataset.copy].content;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast('Jawaban disalin')).catch(()=>toast('Salin tidak tersedia'));else toast('Salin tidak didukung browser')});
+  scrollBottom();
+ }
+ function setMode(m){mode=m;syncMode();if(!current()||current().messages.length)activeId=null;render();$('sidebar').classList.remove('open')}
+ function demoAnswer(text,m){
+  let prefix={image:'Mode Image Studio aktif. Prompt gambar yang kamu tulis sudah dicatat, tetapi pembuatan gambar belum aktif karena endpoint image belum dihubungkan.',photo:'Mode analisis foto aktif. Untuk memahami isi foto, hubungkan backend AI vision. Dalam demo ini saya belum dapat melihat atau mengenali gambar secara otomatis.',tutorial:'Berikut cara memulai secara umum untuk permintaanmu:\n\n1. Tentukan hasil akhir yang ingin dicapai.\n2. Siapkan alat atau bahan yang aman dan sesuai.\n3. Ikuti langkah satu per satu, jangan melewati tahap penting.\n4. Periksa hasil setelah setiap tahap.\n5. Jika gagal, catat pesan kesalahan dan coba perbaiki penyebabnya.\n\nMode demo belum memiliki pengetahuan AI langsung. Hubungkan backend untuk panduan yang spesifik.',coding:'Saya bisa membantu menyusun struktur kode, menjelaskan error, dan membuat contoh HTML/CSS/JavaScript. Untuk hasil yang tepat, sertakan tujuan, kode yang sudah ada, dan pesan error jika ada.',writing:'Saya bisa membantu membuat tulisan. Sertakan tujuan, siapa pembacanya, dan gaya bahasa yang diinginkan agar hasilnya sesuai.',study:'Kita bisa mempelajari topik ini secara bertahap: mulai dari konsep dasar, contoh sederhana, lalu latihan. Mode demo belum terhubung ke model AI sungguhan.',translate:'Mode penerjemah siap. Tulis teks lengkap beserta bahasa tujuan, misalnya “terjemahkan ke bahasa Inggris”. Untuk terjemahan akurat dan kontekstual, hubungkan backend AI.'};
+  if(m!=='chat')return (prefix[m]||'')+'\n\nPermintaanmu: '+text;
+  if(/^(hai|halo|hello|assalamualaikum)/i.test(text))return 'Halo! Saya Nexa AI. Ada yang ingin kamu tanyakan atau kerjakan?';
+  if(/siapa kamu/i.test(text))return 'Saya Nexa AI, asisten digital dengan antarmuka multi-tool. Saat ini website berada dalam mode demo sampai backend AI dihubungkan.';
+  return 'Terima kasih sudah mengirim pertanyaan.\\n\\nNexa AI V1 saat ini berjalan dalam MODE DEMO, jadi jawaban ini belum dihasilkan oleh model AI sungguhan. Hubungkan backend AI melalui Pengaturan Koneksi agar website dapat menjawab pertanyaan secara cerdas, menganalisis gambar, dan menjalankan fitur AI sesuai layanan yang dipasang.\\n\\nPertanyaanmu: '+text;
+ }
+ async function send(){
+  let text=$('prompt').value.trim();if(!text&&!selectedImage||busy)return;
+  if(!activeId)makeChat();let c=current(),imageData=selectedImage;
+  c.messages.push({role:'user',content:text||'Tolong analisis foto ini.',image:!!imageData});c.updated=Date.now();if(c.messages.length===1)c.title=(text||'Analisis foto').slice(0,36);c.mode=mode;
+  $('prompt').value='';$('prompt').style.height='auto';selectedImage=null;$('imagePreview').hidden=true;$('imagePreview').src='';$('fileName').textContent='Foto opsional untuk analisis';busy=true;updateSend();save();render();
+  let typing=document.createElement('div');typing.className='typing';typing.id='typing';typing.textContent='Nexa AI sedang menyiapkan jawaban…';$('content').appendChild(typing);scrollBottom();
+  try{
+   let reply;
+   if(mode==='image'&&imageEndpoint){
+    let r=await fetch(imageEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:text})});if(!r.ok)throw Error('Server gambar: '+r.status);let d=await r.json();reply=d.reply||'Gambar berhasil dibuat oleh backend.';if(d.imageUrl)reply+='\\n\\nHasil gambar: '+d.imageUrl;
+   }else if(chatEndpoint){
+    let r=await fetch(chatEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:c.messages.slice(-14),mode,image:imageData})});if(!r.ok)throw Error('Server AI: '+r.status);let d=await r.json();reply=d.reply||d.message||'Backend tidak mengirim properti reply.';
+   }else{await new Promise(r=>setTimeout(r,500));reply=demoAnswer(text,mode)}
+   c.messages.push({role:'assistant',content:String(reply)});
+  }catch(e){c.messages.push({role:'assistant',content:'Koneksi AI gagal. Periksa endpoint, server, dan format respons backend. Detail: '+e.message})}
+  busy=false;save();render();updateSend();
+ }
+ $('sendBtn').onclick=send;$('prompt').addEventListener('input',()=>{$('prompt').style.height='auto';$('prompt').style.height=Math.min($('prompt').scrollHeight,150)+'px';updateSend()});$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+ $('newChat').onclick=makeChat;$('newTop').onclick=makeChat;$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+ function theme(){document.body.classList.toggle('dark');localStorage.setItem('nexa_ultra_dark',document.body.classList.contains('dark')?'1':'0')}
+ $('themeBtn').onclick=theme;$('topTheme').onclick=theme;
+ $('settingsBtn').onclick=()=>$('settingsModal').classList.add('show');$('closeSettings').onclick=()=>$('settingsModal').classList.remove('show');$('settingsModal').onclick=e=>{if(e.target===$('settingsModal'))$('settingsModal').classList.remove('show')};
+ $('saveSettings').onclick=()=>{chatEndpoint=$('chatEndpoint').value.trim();imageEndpoint=$('imageEndpoint').value.trim();localStorage.setItem('nexa_chat_endpoint',chatEndpoint);localStorage.setItem('nexa_image_endpoint',imageEndpoint);$('settingsModal').classList.remove('show');toast(chatEndpoint||imageEndpoint?'Pengaturan koneksi disimpan':'Mode demo aktif')};
+ $('clearBtn').onclick=()=>{if(confirm('Hapus seluruh riwayat chat dari perangkat ini?')){chats=[];activeId=null;save();render();toast('Riwayat dihapus')}};
+ $('exportBtn').onclick=()=>{let c=current();if(!c||!c.messages.length){toast('Belum ada percakapan');return}let txt=c.messages.map(m=>(m.role==='user'?'Kamu':'Nexa AI')+':\n'+m.content).join('\n\n');let u=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));let a=document.createElement('a');a.href=u;a.download='nexa-ai-chat.txt';a.click();URL.revokeObjectURL(u)};
+ $('attachBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Pilih file gambar');return}if(f.size>5*1024*1024){toast('Ukuran foto maksimal 5 MB');return}let reader=new FileReader();reader.onload=()=>{selectedImage=reader.result;$('imagePreview').src=reader.result;$('imagePreview').hidden=false;$('fileName').textContent=f.name;updateSend()};reader.readAsDataURL(f)};
+ if(chats.length){activeId=chats[0].id;mode=chats[0].mode||'chat'}syncMode();render();updateSend();
+})();
+</script>
+</body>
+</html>
